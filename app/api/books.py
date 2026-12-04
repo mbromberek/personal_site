@@ -62,7 +62,7 @@ def refresh_books_hardcover(usr_id):
     # Get books from Hardcover
     hardcover_user_id = hardcover_shelves.get_my_user_id()
     current_reading = hardcover_shelves.get_currently_reading(hardcover_user_id)
-    recently_finished = hardcover_shelves.get_recently_finished(hardcover_user_id, 2)
+    recently_finished = hardcover_shelves.get_recently_finished(hardcover_user_id, 3)
     hardcover_books = current_reading + recently_finished
     
     # convert hardcover books to normalized book dictionary

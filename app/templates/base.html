@@ -128,11 +128,19 @@ Base HTML code for each web page
                     <img src="{{ url_for('static', filename='images/Strava-Icon.png') }}" width="25" height="25" alt="Mike Strava Page" title="Mike Strava Page">
                 </a>
             </li>
+            {#
             <li class="nav-item active">
                 <a class="nav-link" href="https://www.goodreads.com/review/list/15679231-mike?shelf=read&order=d&sort=date_read" target="_blank">
                         <img src="{{ url_for('static', filename='images/goodreads-logo.png') }}" width="25" height="25" alt="Mike Goodreads Page" title="Mike Goodreads Page">
                 </a>
             </li>
+            #}
+            <li class="nav-item active">
+                <a class="nav-link" href="https://hardcover.app/@mikebromberek/books" target="_blank">
+                        <img src="{{ url_for('static', filename='images/Hardcover_app_icon_transparent.png') }}" width="30" height="30" alt="Mike Hardcover Page" title="Mike Hardcover Page">
+                </a>
+            </li>
+            
             <li class="nav-item active">
                 <a class="nav-link" href="https://www.linkedin.com/in/mike-bromberek/" target="_blank">
                         <img src="{{ url_for('static', filename='images/Linkedin-Icon.png') }}" width="25" height="25" alt="Mike Linkedin Page" title="Mike Linkedin Page">
