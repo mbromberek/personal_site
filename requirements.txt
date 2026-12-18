@@ -44,7 +44,7 @@ mccabe==0.7.0
 mypy==2.4.1
 mypy_extensions==1.2.0
 narwhals==2.30.0
-NormalizeWorkout @ git+https://github.com/mbromberek/NormalizeWorkout.git@f9acac1bd5a4575b03fe1f2775451158e69da07d
+NormalizeWorkout @ git+https://github.com/mbromberek/NormalizeWorkout.git@33dc67e397ccf7fa35f5b786d19e47fab6ebd2ef
 numpy==2.2.6
 packaging==26.4
 pandas==2.3.3
