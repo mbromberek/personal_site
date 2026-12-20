@@ -47,6 +47,7 @@ BOOK_FIELDS = """
 
 
 def _token():
+    # API Key is stored in /etc/supervisor/conf.d/p_site.conf on server
     token = os.environ.get("HARDCOVER_API_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Set the HARDCOVER_API_TOKEN environment variable.")
