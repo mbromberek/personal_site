@@ -172,7 +172,7 @@
                             by {{ book.author }}
                         </div>
                         <div>
-                            Started: {{ book.strt_reading_dt.strftime('%Y-%m-%d') }}
+                            Started: {{ book.strt_reading_dt.strftime('%Y-%m-%d') if book.strt_reading_dt else 'Unknown' }}
                         </div>
                     </div>
                 </div>
