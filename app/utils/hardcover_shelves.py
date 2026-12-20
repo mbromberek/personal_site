@@ -47,6 +47,7 @@ BOOK_FIELDS = """
 
 
 def _token():
+    # API Key is stored in /etc/supervisor/conf.d/p_site.conf on server
     token = os.environ.get("HARDCOVER_API_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Set the HARDCOVER_API_TOKEN environment variable.")
@@ -90,7 +91,7 @@ def _to_record(user_book):
     """Flatten one user_book result into a simple dict for the database."""
     book = user_book["book"]
     reads = user_book.get("user_book_reads") or []
-    latest_read = reads[-1] if reads else {}
+    latest_read = reads[0] if reads else {}
     return {
         "book_id": book["id"],
         "title": book["title"],
@@ -112,7 +113,7 @@ def get_currently_reading(user_id):
     query CurrentlyReading($userId: Int!) {{
       user_books(where: {{user_id: {{_eq: $userId}}, status_id: {{_eq: {STATUS_CURRENTLY_READING}}}}}) {{
         book {{ {BOOK_FIELDS} }}
-        user_book_reads {{ started_at finished_at progress_pages }}
+        user_book_reads(order_by: {{id: desc}}, limit: 1) {{ started_at finished_at progress_pages }}
       }}
     }}
     """
@@ -131,7 +132,7 @@ def get_recently_finished(user_id, n=2):
       ) {{
         last_read_date
         book {{ {BOOK_FIELDS} }}
-        user_book_reads {{ started_at finished_at progress_pages }}
+        user_book_reads(order_by: {{id: desc}}, limit: 1) {{ started_at finished_at progress_pages }}
       }}
     }}
     """
